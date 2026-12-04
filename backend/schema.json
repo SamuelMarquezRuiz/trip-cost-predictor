@@ -1,0 +1,936 @@
+{
+  "target": "GASTOFI_TOTAL",
+  "currency": "EUR",
+  "sections": [
+    "Destination & Dates",
+    "Trip Details & Logistics",
+    "Travel Party",
+    "Traveler & Household Profile"
+  ],
+  "fields": [
+    {
+      "name": "MES",
+      "label": "Travel month",
+      "section": "Destination & Dates",
+      "type": "categorical",
+      "default": 8,
+      "options": [
+        {
+          "value": 1,
+          "label": "January"
+        },
+        {
+          "value": 2,
+          "label": "February"
+        },
+        {
+          "value": 3,
+          "label": "March"
+        },
+        {
+          "value": 4,
+          "label": "April"
+        },
+        {
+          "value": 5,
+          "label": "May"
+        },
+        {
+          "value": 6,
+          "label": "June"
+        },
+        {
+          "value": 7,
+          "label": "July"
+        },
+        {
+          "value": 8,
+          "label": "August"
+        },
+        {
+          "value": 9,
+          "label": "September"
+        },
+        {
+          "value": 10,
+          "label": "October"
+        },
+        {
+          "value": 11,
+          "label": "November"
+        },
+        {
+          "value": 12,
+          "label": "December"
+        }
+      ]
+    },
+    {
+      "name": "DESTESP",
+      "label": "Is the destination in Spain or abroad?",
+      "section": "Destination & Dates",
+      "type": "categorical",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Spain (Domestic)"
+        },
+        {
+          "value": 6,
+          "label": "Abroad (International)"
+        }
+      ]
+    },
+    {
+      "name": "PAISDEST",
+      "label": "Destination region / country",
+      "section": "Destination & Dates",
+      "type": "categorical",
+      "default": 108,
+      "options": [
+        {
+          "value": 1,
+          "label": "Rest of Europe"
+        },
+        {
+          "value": 2,
+          "label": "Africa"
+        },
+        {
+          "value": 3,
+          "label": "America"
+        },
+        {
+          "value": 4,
+          "label": "Rest of the world"
+        },
+        {
+          "value": 108,
+          "label": "Spain"
+        }
+      ]
+    },
+    {
+      "name": "CCAADEST",
+      "label": "Destination Autonomous Community",
+      "section": "Destination & Dates",
+      "type": "categorical",
+      "default": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Abroad (Outside Spain)"
+        },
+        {
+          "value": 1,
+          "label": "Andalucía"
+        },
+        {
+          "value": 2,
+          "label": "Aragón"
+        },
+        {
+          "value": 3,
+          "label": "Asturias"
+        },
+        {
+          "value": 4,
+          "label": "Illes Balears"
+        },
+        {
+          "value": 5,
+          "label": "Canarias"
+        },
+        {
+          "value": 6,
+          "label": "Cantabria"
+        },
+        {
+          "value": 7,
+          "label": "Castilla y León"
+        },
+        {
+          "value": 8,
+          "label": "Castilla-La Mancha"
+        },
+        {
+          "value": 9,
+          "label": "Cataluña"
+        },
+        {
+          "value": 10,
+          "label": "Comunitat Valenciana"
+        },
+        {
+          "value": 11,
+          "label": "Extremadura"
+        },
+        {
+          "value": 12,
+          "label": "Galicia"
+        },
+        {
+          "value": 13,
+          "label": "Comunidad de Madrid"
+        },
+        {
+          "value": 14,
+          "label": "Región de Murcia"
+        },
+        {
+          "value": 15,
+          "label": "Navarra"
+        },
+        {
+          "value": 16,
+          "label": "País Vasco"
+        },
+        {
+          "value": 17,
+          "label": "La Rioja"
+        },
+        {
+          "value": 18,
+          "label": "Ceuta"
+        },
+        {
+          "value": 19,
+          "label": "Melilla"
+        }
+      ]
+    },
+    {
+      "name": "MOTIV",
+      "label": "Main purpose of the trip",
+      "section": "Trip Details & Logistics",
+      "type": "categorical",
+      "default": 8,
+      "options": [
+        {
+          "value": 1,
+          "label": "Leisure / cultural / city tourism"
+        },
+        {
+          "value": 2,
+          "label": "Beach / sun & sea holidays"
+        },
+        {
+          "value": 3,
+          "label": "Nature / rural / mountain tourism"
+        },
+        {
+          "value": 4,
+          "label": "Sports / adventure / active tourism"
+        },
+        {
+          "value": 5,
+          "label": "Gastronomy / wellness / relaxation"
+        },
+        {
+          "value": 6,
+          "label": "Other leisure & holidays"
+        },
+        {
+          "value": 7,
+          "label": "Other personal holidays"
+        },
+        {
+          "value": 8,
+          "label": "Visiting family or friends"
+        },
+        {
+          "value": 9,
+          "label": "Shopping"
+        },
+        {
+          "value": 10,
+          "label": "Education / studies"
+        },
+        {
+          "value": 11,
+          "label": "Health / medical"
+        },
+        {
+          "value": 12,
+          "label": "Religious / pilgrimage"
+        },
+        {
+          "value": 13,
+          "label": "Second home stay"
+        },
+        {
+          "value": 14,
+          "label": "Other personal reasons"
+        },
+        {
+          "value": 15,
+          "label": "Events / celebrations"
+        },
+        {
+          "value": 16,
+          "label": "Business / professional travel"
+        },
+        {
+          "value": 17,
+          "label": "Commuting to workplace / studies"
+        },
+        {
+          "value": 18,
+          "label": "Other professional reasons"
+        }
+      ]
+    },
+    {
+      "name": "TIPOVIAJ",
+      "label": "Type of trip",
+      "section": "Trip Details & Logistics",
+      "type": "categorical",
+      "default": 2,
+      "options": [
+        {
+          "value": 1,
+          "label": "Long weekend (Puente)"
+        },
+        {
+          "value": 2,
+          "label": "Weekend getaway"
+        },
+        {
+          "value": 3,
+          "label": "Work / business trip"
+        },
+        {
+          "value": 4,
+          "label": "Work-related short stay"
+        },
+        {
+          "value": 5,
+          "label": "Study / training trip"
+        },
+        {
+          "value": 6,
+          "label": "Other work / study trip"
+        },
+        {
+          "value": 7,
+          "label": "Summer holidays"
+        },
+        {
+          "value": 8,
+          "label": "Christmas holidays"
+        },
+        {
+          "value": 9,
+          "label": "Easter holidays"
+        },
+        {
+          "value": 10,
+          "label": "Other trip type"
+        }
+      ]
+    },
+    {
+      "name": "NPERNOC_CORR",
+      "label": "Number of overnight stays (nights)",
+      "section": "Trip Details & Logistics",
+      "type": "number",
+      "default": 3.0,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "name": "ALOJAPRIN",
+      "label": "Main accommodation type",
+      "section": "Trip Details & Logistics",
+      "type": "categorical",
+      "default": 11,
+      "options": [
+        {
+          "value": 1,
+          "label": "Hotel or aparthotel"
+        },
+        {
+          "value": 2,
+          "label": "Guesthouse or hostel"
+        },
+        {
+          "value": 3,
+          "label": "Rented dwelling"
+        },
+        {
+          "value": 4,
+          "label": "Rented room"
+        },
+        {
+          "value": 5,
+          "label": "Rural tourism accommodation"
+        },
+        {
+          "value": 6,
+          "label": "Youth hostel / shelter"
+        },
+        {
+          "value": 7,
+          "label": "Campsite"
+        },
+        {
+          "value": 8,
+          "label": "Cruise"
+        },
+        {
+          "value": 9,
+          "label": "Other market accommodation"
+        },
+        {
+          "value": 10,
+          "label": "Own dwelling"
+        },
+        {
+          "value": 11,
+          "label": "Home of family or friends"
+        },
+        {
+          "value": 12,
+          "label": "Timeshare"
+        },
+        {
+          "value": 13,
+          "label": "Exchanged dwelling"
+        },
+        {
+          "value": 14,
+          "label": "Other non-market accommodation"
+        }
+      ]
+    },
+    {
+      "name": "TRANSPRIN",
+      "label": "Main mode of transport",
+      "section": "Trip Details & Logistics",
+      "type": "categorical",
+      "default": 5,
+      "options": [
+        {
+          "value": 1,
+          "label": "Airplane"
+        },
+        {
+          "value": 2,
+          "label": "Cruise ship"
+        },
+        {
+          "value": 3,
+          "label": "Ferry"
+        },
+        {
+          "value": 4,
+          "label": "Other maritime"
+        },
+        {
+          "value": 5,
+          "label": "Private or borrowed car"
+        },
+        {
+          "value": 6,
+          "label": "Rental car"
+        },
+        {
+          "value": 7,
+          "label": "Taxi / VTC"
+        },
+        {
+          "value": 8,
+          "label": "Shared car"
+        },
+        {
+          "value": 9,
+          "label": "Bus / coach"
+        },
+        {
+          "value": 10,
+          "label": "Train"
+        },
+        {
+          "value": 11,
+          "label": "Non-motorized (bike / walking)"
+        },
+        {
+          "value": 12,
+          "label": "Other transport"
+        }
+      ]
+    },
+    {
+      "name": "PAQUETE",
+      "label": "Booked as a package tour?",
+      "section": "Trip Details & Logistics",
+      "type": "categorical",
+      "default": 6,
+      "options": [
+        {
+          "value": 1,
+          "label": "Yes"
+        },
+        {
+          "value": 6,
+          "label": "No"
+        },
+        {
+          "value": 8,
+          "label": "Don't know"
+        }
+      ]
+    },
+    {
+      "name": "BLOQUE_ETAPAS",
+      "label": "Multi-stage trip (multiple stops)?",
+      "section": "Trip Details & Logistics",
+      "type": "categorical",
+      "default": 6,
+      "options": [
+        {
+          "value": 1,
+          "label": "Yes"
+        },
+        {
+          "value": 6,
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "VIAJA_SOLO",
+      "label": "Traveling alone?",
+      "section": "Travel Party",
+      "type": "boolean",
+      "default": 0,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "VIAJA_PAREJA",
+      "label": "Traveling with partner?",
+      "section": "Travel Party",
+      "type": "boolean",
+      "default": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "VIAJA_HIJOS",
+      "label": "Traveling with children?",
+      "section": "Travel Party",
+      "type": "boolean",
+      "default": 0,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "VIAJA_OTROSFAMILIARES",
+      "label": "Traveling with other relatives?",
+      "section": "Travel Party",
+      "type": "boolean",
+      "default": 0,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "VIAJA_AMIGOS",
+      "label": "Traveling with friends?",
+      "section": "Travel Party",
+      "type": "boolean",
+      "default": 0,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "VIAJA_COMPTRABAJO",
+      "label": "Traveling with coworkers?",
+      "section": "Travel Party",
+      "type": "boolean",
+      "default": 0,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "MIEMV",
+      "label": "Total household members on the trip",
+      "section": "Travel Party",
+      "type": "number",
+      "default": 2.0,
+      "min": 1,
+      "max": 12
+    },
+    {
+      "name": "MIEMV_15MAS",
+      "label": "Household travelers aged 15 or older",
+      "section": "Travel Party",
+      "type": "number",
+      "default": 2.0,
+      "min": 1,
+      "max": 9
+    },
+    {
+      "name": "MIEMV_15MENOS",
+      "label": "Household travelers under 15",
+      "section": "Travel Party",
+      "type": "number",
+      "default": 0.0,
+      "min": 0,
+      "max": 9
+    },
+    {
+      "name": "SEXO",
+      "label": "Traveler sex",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 2,
+      "options": [
+        {
+          "value": 1,
+          "label": "Male"
+        },
+        {
+          "value": 2,
+          "label": "Female"
+        }
+      ]
+    },
+    {
+      "name": "EDAD",
+      "label": "Traveler age (years)",
+      "section": "Traveler & Household Profile",
+      "type": "number",
+      "default": 50.0,
+      "min": 15,
+      "max": 85
+    },
+    {
+      "name": "CCAA_RESIDENCIA",
+      "label": "Autonomous Community of residence",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 13,
+      "options": [
+        {
+          "value": 1,
+          "label": "Andalucía"
+        },
+        {
+          "value": 2,
+          "label": "Aragón"
+        },
+        {
+          "value": 3,
+          "label": "Asturias"
+        },
+        {
+          "value": 4,
+          "label": "Illes Balears"
+        },
+        {
+          "value": 5,
+          "label": "Canarias"
+        },
+        {
+          "value": 6,
+          "label": "Cantabria"
+        },
+        {
+          "value": 7,
+          "label": "Castilla y León"
+        },
+        {
+          "value": 8,
+          "label": "Castilla-La Mancha"
+        },
+        {
+          "value": 9,
+          "label": "Cataluña"
+        },
+        {
+          "value": 10,
+          "label": "Comunitat Valenciana"
+        },
+        {
+          "value": 11,
+          "label": "Extremadura"
+        },
+        {
+          "value": 12,
+          "label": "Galicia"
+        },
+        {
+          "value": 13,
+          "label": "Comunidad de Madrid"
+        },
+        {
+          "value": 14,
+          "label": "Región de Murcia"
+        },
+        {
+          "value": 15,
+          "label": "Navarra"
+        },
+        {
+          "value": 16,
+          "label": "País Vasco"
+        },
+        {
+          "value": 17,
+          "label": "La Rioja"
+        },
+        {
+          "value": 18,
+          "label": "Ceuta"
+        },
+        {
+          "value": 19,
+          "label": "Melilla"
+        }
+      ]
+    },
+    {
+      "name": "TAMAMU",
+      "label": "Municipality population size",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Over 100,000 inhabitants (or provincial capital)"
+        },
+        {
+          "value": 2,
+          "label": "50,001 to 100,000 inhabitants"
+        },
+        {
+          "value": 3,
+          "label": "20,001 to 50,000 inhabitants"
+        },
+        {
+          "value": 4,
+          "label": "10,001 to 20,000 inhabitants"
+        },
+        {
+          "value": 5,
+          "label": "10,000 inhabitants or fewer"
+        }
+      ]
+    },
+    {
+      "name": "URBA",
+      "label": "Degree of urbanization",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Densely populated area"
+        },
+        {
+          "value": 2,
+          "label": "Intermediate density area"
+        },
+        {
+          "value": 3,
+          "label": "Sparsely populated area"
+        }
+      ]
+    },
+    {
+      "name": "NIVELEST",
+      "label": "Education level",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 4,
+      "options": [
+        {
+          "value": 1,
+          "label": "Primary education or lower"
+        },
+        {
+          "value": 2,
+          "label": "Lower secondary education"
+        },
+        {
+          "value": 3,
+          "label": "Upper secondary / vocational"
+        },
+        {
+          "value": 4,
+          "label": "Higher education (university)"
+        }
+      ]
+    },
+    {
+      "name": "RELAECON",
+      "label": "Employment status",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Employed"
+        },
+        {
+          "value": 2,
+          "label": "Unemployed"
+        },
+        {
+          "value": 3,
+          "label": "Retired / pensioner"
+        },
+        {
+          "value": 4,
+          "label": "Other inactive (student, homemaker, etc.)"
+        }
+      ]
+    },
+    {
+      "name": "TIPHOGAR",
+      "label": "Household type",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 4,
+      "options": [
+        {
+          "value": 1,
+          "label": "Single-person household"
+        },
+        {
+          "value": 2,
+          "label": "Couple without children"
+        },
+        {
+          "value": 3,
+          "label": "Couple with children"
+        },
+        {
+          "value": 4,
+          "label": "Single-parent household"
+        },
+        {
+          "value": 5,
+          "label": "Other household type"
+        }
+      ]
+    },
+    {
+      "name": "MH",
+      "label": "Total household members",
+      "section": "Traveler & Household Profile",
+      "type": "number",
+      "default": 2.0,
+      "min": 1,
+      "max": 17
+    },
+    {
+      "name": "VIVSEC",
+      "label": "Has access to a second home?",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 6,
+      "options": [
+        {
+          "value": 1,
+          "label": "Yes"
+        },
+        {
+          "value": 6,
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "INGR_HOG",
+      "label": "Monthly net household income bracket",
+      "section": "Traveler & Household Profile",
+      "type": "categorical",
+      "default": 3,
+      "options": [
+        {
+          "value": 1,
+          "label": "Under €1,000"
+        },
+        {
+          "value": 2,
+          "label": "€1,000 – €1,499"
+        },
+        {
+          "value": 3,
+          "label": "€1,500 – €2,499"
+        },
+        {
+          "value": 4,
+          "label": "€2,500 – €3,499"
+        },
+        {
+          "value": 5,
+          "label": "€3,500 – €4,999"
+        },
+        {
+          "value": 6,
+          "label": "€5,000 or more"
+        },
+        {
+          "value": 9,
+          "label": "Prefer not to answer"
+        }
+      ]
+    }
+  ],
+  "reference_year": 2026
+}
