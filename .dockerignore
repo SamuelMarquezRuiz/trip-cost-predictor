@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+.DS_Store
+raw_data
+combined_data.csv
+.merge_manifest.json
+frontend
+docs
+Proyecto_machine_learning_SMR.ipynb

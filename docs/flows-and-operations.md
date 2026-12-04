@@ -89,7 +89,7 @@ sequenceDiagram
 - **Tolerancia a categorías desconocidas y nulos:** `OrdinalEncoder` está configurado con `handle_unknown="use_encoded_value"`, `unknown_value=-1` y `encoded_missing_value=-1`, evitando fallos en producción ante códigos no vistos en entrenamiento.
 - **División segura en features de dominio:** En `backend/features.py`, `HH_TRAVEL_SHARE` y `CHILD_SHARE` usan `np.maximum(MH, 1)` y `np.maximum(MIEMV, 1)` para impedir divisiones por cero.
 - **Validación HTTP:** FastAPI + Pydantic validan los tipos de `TripPredictionRequest` ignorando campos extra (`extra="ignore"`). Las predicciones negativas se acotan con `max(0.0, prediction)`.
-- **CORS:** Restringido en `backend/main.py` al origen `http://localhost:4200`. No existe autenticación, control de roles ni limitación de tasa (*rate limiting*).
+- **CORS:** Configurado en `backend/main.py` mediante `_get_cors_origins()`, permitiendo `http://localhost:4200` y `https://samuelmarquezruiz.github.io` por defecto o los orígenes definidos en `CORS_ORIGINS`. No existe autenticación, control de roles ni limitación de tasa (*rate limiting*).
 - **Concurrencia:** En `backend/main.py`, `get_artifacts()` usa inicialización perezosa sobre variables globales sin cerrojo (`threading.Lock`); una ráfaga simultánea en el arranque podría cargar el modelo más de una vez antes de asignarse `_model`.
 
 ---
@@ -103,15 +103,11 @@ sequenceDiagram
 
 ### Variables de Entorno
 
-El código fuente no lee ninguna variable de entorno (`os.environ` / `os.getenv` no se utilizan en backend ni existen archivos `.env`). La configuración actual está definida por constantes en código:
-
-| Parámetro | Valor actual en código | Dónde se define | Obligatoria |
-| --- | --- | --- | --- |
-| Orígenes CORS | `["http://localhost:4200"]` | `backend/main.py` | No (hardcoded) |
-| URL base del backend en SPA | `"http://localhost:8000"` | `frontend/src/app/app.component.ts` | No (hardcoded) |
-| Dataset de entrenamiento | `ROOT_DIR / "combined_data.csv"` | `backend/train.py` | No (hardcoded) |
-| Ruta del artefacto modelo | `BACKEND_DIR / "trip_model.joblib"` | `backend/train.py` y `backend/main.py` | No (hardcoded) |
-| Ruta del esquema | `BACKEND_DIR / "schema.json"` | `backend/train.py` y `backend/main.py` | No (hardcoded) |
+| Variable | Alcance | Descripción | Valor por defecto | Obligatoria |
+| --- | --- | --- | --- | --- |
+| `CORS_ORIGINS` | Backend (`backend/main.py`) | Lista de orígenes CORS permitidos separados por comas. | `http://localhost:4200,https://samuelmarquezruiz.github.io` | No |
+| `PORT` | Docker (`backend/Dockerfile`) | Puerto de escucha de `uvicorn` en el contenedor. | `8000` | No |
+| `API_BASE_URL` | GitHub Actions (`deploy-pages.yml`) | URL pública del backend FastAPI inyectada en `environment.prod.ts` antes de `build:gh-pages`. | `http://localhost:8000` (en `environment.prod.ts`) | Recomendada en producción |
 
 ### Guía Paso a Paso en Local
 
@@ -146,13 +142,28 @@ El código fuente no lee ninguna variable de entorno (`os.environ` / `os.getenv`
 ### Tests, Verificación y Despliegue
 
 - **Tests automatizados:** No existen tests unitarios ni de integración en `backend/` (no hay `pytest`), y `frontend/` tiene `skipTests: true` en `frontend/angular.json` sin archivos `*.spec.ts`.
-- **Compilación de producción del frontend:**
+- **Compilación de producción del frontend (genérica y GitHub Pages):**
   ```bash
   cd frontend
   npm run build
+  npm run build:gh-pages
   ```
-  Genera el bundle estático en `frontend/dist/frontend`.
-- **Despliegue:** El repositorio no incluye `Dockerfile`, `docker-compose.yml` ni flujos de CI/CD.
+  El script `build:gh-pages` compila con `--base-href /trip-cost-predictor/` en `frontend/dist/frontend/browser`.
+
+#### Despliegue en Producción (Backend Docker + GitHub Pages)
+
+1. **Desplegar el backend FastAPI (Render, Railway u otro host Docker):**
+   - El repositorio incluye `backend/Dockerfile`, `.dockerignore` y `render.yaml` (con `healthCheckPath: /health` y `CORS_ORIGINS` preconfigurado para `https://samuelmarquezruiz.github.io`).
+   - En Render: **New + → Blueprint** apuntando al repositorio (detecta `render.yaml`) y esperar la URL pública (ej. `https://trip-cost-predictor-api.onrender.com`).
+   - Alternativamente en cualquier plataforma Docker:
+     ```bash
+     docker build -f backend/Dockerfile -t trip-cost-predictor-api .
+     docker run -p 8000:8000 -e CORS_ORIGINS="https://samuelmarquezruiz.github.io" trip-cost-predictor-api
+     ```
+2. **Activar GitHub Pages en el repositorio:**
+   - Ir a **Settings → Pages → Build and deployment → Source** y seleccionar **GitHub Actions**.
+   - Ir a **Settings → Secrets and variables → Actions → Variables → New repository variable**, crear `API_BASE_URL` con la URL pública del backend (sin barra final, ej. `https://trip-cost-predictor-api.onrender.com`).
+   - Ejecutar manualmente el workflow **Deploy Angular Frontend to GitHub Pages** (`workflow_dispatch`) o hacer `push` a `main` tocando `frontend/**`. La web quedará publicada en `https://samuelmarquezruiz.github.io/trip-cost-predictor/`.
 
 ---
 
@@ -161,8 +172,7 @@ El código fuente no lee ninguna variable de entorno (`os.environ` / `os.getenv`
 | Área | Hallazgo concreto en el código | Impacto / Riesgo | Recomendación |
 | --- | --- | --- | --- |
 | **Cobertura de tests** | Ausencia de suite `pytest` en `backend/` y `skipTests: true` en `frontend/angular.json` sin ficheros `.spec.ts`. | Cambios en `features.py`, `train.py` o `main.py` solo se validan mediante ejecución manual. | Añadir tests unitarios para `add_domain_features`, `merge_csvs.py` y pruebas `TestClient` sobre `/schema` y `/predict`. |
-| **Configuración hardcodeada** | `apiBase = 'http://localhost:8000'` en `app.component.ts` y `allow_origins=["http://localhost:4200"]` en `main.py`. | Impide desplegar en otro dominio/puerto sin editar código fuente. | Parametrizar `CORS_ORIGINS` vía variable de entorno en FastAPI y usar `environment.ts` o proxy (`/api`) en Angular. |
 | **Lógica de imputación duplicada** | Las imputaciones del cuestionario (`VIAJA_* -> 0`, `PAQUETE -> 6`, `NIVELEST -> 1`, `RELAECON -> 4`) están replicadas en `backend/preprocessing.py` (`_prepare_base`) y `backend/features.py` (`add_domain_features`). | Riesgo de divergencia si se añaden nuevas reglas de imputación. | Centralizar la función de limpieza base en un único helper compartido. |
-| **Control de versiones y artefactos** | No existe `.gitignore` en la raíz del proyecto (`combined_data.csv`, `raw_data/`, `.venv/`, `backend/trip_model.joblib` y `__pycache__/` aparecen sin seguimiento). | Riesgo de subir accidentalmente `57 MB` de CSV o el entorno virtual al repositorio Git. | Crear `.gitignore` en la raíz excluyendo `.venv/`, `__pycache__/`, `combined_data.csv`, `raw_data/` o gestionar artefactos grandes aparte. |
+| **Concurrencia en carga inicial** | `get_artifacts()` en `backend/main.py` inicializa `_model` y `_schema` sin `threading.Lock`. | En arranque bajo carga simultánea puede cargar el modelo más de una vez. | Proteger la inicialización con `threading.Lock` o usar `lifespan` de FastAPI. |
 | **Validación de dominio en API** | `TripPredictionRequest` acepta cualquier entero o flotante (incluidos negativos en `NPERNOC_CORR` o `EDAD`). | Entradas absurdas (ej. `-5` noches) producen estimaciones inconsistentes sin error `422`. | Añadir restricciones `Field(ge=..., le=...)` en Pydantic alineadas con los límites de `schema.json`. |
 | **Notebook desincronizado** | `Proyecto_machine_learning_SMR.ipynb` conserva el análisis exploratorio con el flujo antiguo (`RandomForest` + `get_dummies` sobre 2025-11/12). | Puede inducir a confusión respecto al pipeline actual en producción (`VotingRegressor` sobre 2023–2026). | Añadir una nota de cabecera en el notebook o documentar que `backend/train.py` es la fuente de verdad productiva. |

@@ -89,6 +89,12 @@ flowchart LR
 
 ```text
 trip-cost-predictor/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml             # Workflow de build e inyección de API_BASE_URL hacia GitHub Pages
+├── .gitignore                           # Exclusiones de .venv, __pycache__, raw_data/, combined_data.csv y manifiesto
+├── .dockerignore                        # Contexto reducido para construir la imagen Docker del backend
+├── render.yaml                          # Manifiesto de despliegue Docker en Render (/health + CORS_ORIGINS)
 ├── merge_csvs.py                        # CLI incremental e idempotente para fusionar raw_data/*.csv
 ├── raw_data/                            # 42 CSV mensuales originales del INE (2023-01 a 2026-06)
 ├── combined_data.csv                    # Dataset maestro consolidado (57 MB, 199.662 filas, 117 columnas)
@@ -101,6 +107,7 @@ trip-cost-predictor/
 │   ├── api-and-cli.md                   # Especificación de endpoints REST y herramientas CLI
 │   └── flows-and-operations.md          # Flujos críticos, operación, despliegue y deuda técnica
 ├── backend/
+│   ├── Dockerfile                       # Imagen Python 3.13-slim con uvicorn para producción
 │   ├── features.py                      # Ingeniería de 9 variables de dominio (add_domain_features)
 │   ├── preprocessing.py                 # Constantes de esquema y transformadores base/one-hot
 │   ├── train.py                         # Comparación de modelos, selección por MAE y exportación
@@ -115,9 +122,12 @@ trip-cost-predictor/
         ├── index.html                   # Documento HTML raíz ("Trip Cost Estimator · INE ETR")
         ├── main.ts                      # Arranque standalone con bootstrapApplication
         ├── styles.css                   # Sistema de diseño global (variables CSS, botones, tarjetas y layout)
+        ├── environments/
+        │   ├── environment.ts           # Configuración local (apiBase: http://localhost:8000)
+        │   └── environment.prod.ts      # Configuración producción (sobrescrita en CI con API_BASE_URL)
         └── app/
             ├── app.config.ts            # Registro de provideZoneChangeDetection y provideHttpClient
-            ├── app.component.ts         # Estado del formulario, presets, secciones colapsables, métricas y HTTP a :8000
+            ├── app.component.ts         # Estado del formulario, presets, secciones colapsables, métricas y HTTP
             ├── app.component.html       # Cabecera con estado, presets, acordeón de secciones y panel lateral sticky
             └── app.component.css        # Estilos base del host del componente raíz
 ```

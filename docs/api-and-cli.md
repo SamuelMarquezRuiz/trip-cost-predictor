@@ -5,7 +5,7 @@
 - **URL base local:** `http://localhost:8000`
 - **Título / Versión OpenAPI:** `Trip Cost Predictor API` / `1.0.0`
 - **Autenticación:** Ninguna (API abierta en entorno local).
-- **CORS:** Habilitado vía `CORSMiddleware` únicamente para `http://localhost:4200` (`allow_credentials=True`, `allow_methods=["*"]`, `allow_headers=["*"]`).
+- **CORS:** Habilitado vía `CORSMiddleware` para los orígenes configurados en la variable `CORS_ORIGINS` (por defecto `http://localhost:4200` y `https://samuelmarquezruiz.github.io`, con `allow_credentials=True`, `allow_methods=["*"]`, `allow_headers=["*"]`).
 
 ### Resumen de Endpoints
 

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../environments/environment';
 
 export interface SchemaOption {
   value: number;
@@ -61,7 +62,7 @@ const DEFAULT_OPEN_SECTIONS = new Set([
 })
 export class AppComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly apiBase = 'http://localhost:8000';
+  private readonly apiBase = environment.apiBase.replace(/\/+$/, '');
 
   readonly presets: TripPreset[] = [
     {
@@ -219,7 +220,7 @@ export class AppComponent implements OnInit {
       },
       error: () => {
         this.schemaError =
-          'Could not load form schema from http://localhost:8000/schema. Make sure the FastAPI backend is running.';
+          `Could not load form schema from ${this.apiBase}/schema. Make sure the FastAPI backend is running.`;
         this.loadingSchema = false;
       },
     });

@@ -39,3 +39,8 @@ cd frontend && npm install && cd ..
 # Terminal 2: UI Angular en http://localhost:4200
 cd frontend && npm start
 ```
+
+## Despliegue (GitHub Pages + Backend Docker)
+
+- **Frontend (GitHub Pages):** El workflow [deploy-pages.yml](.github/workflows/deploy-pages.yml) compila `frontend/` con `npm run build:gh-pages` (`--base-href /trip-cost-predictor/`) e inyecta la variable de repositorio `API_BASE_URL` en `environment.prod.ts`.
+- **Backend (Render / Docker):** [render.yaml](render.yaml) y [backend/Dockerfile](backend/Dockerfile) empaquetan la API FastAPI + `trip_model.joblib` con `CORS_ORIGINS` configurable. Consulta los pasos completos en [Flujos Críticos, Operación y Deuda Técnica](docs/flows-and-operations.md).

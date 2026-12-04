@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -23,11 +24,25 @@ from preprocessing import RAW_FEATURE_COLUMNS  # noqa: E402
 MODEL_PATH = BACKEND_DIR / "trip_model.joblib"
 SCHEMA_PATH = BACKEND_DIR / "schema.json"
 
+DEFAULT_CORS_ORIGINS = [
+    "http://localhost:4200",
+    "https://samuelmarquezruiz.github.io",
+]
+
+
+def _get_cors_origins() -> list[str]:
+    raw = os.getenv("CORS_ORIGINS", "")
+    if not raw.strip():
+        return DEFAULT_CORS_ORIGINS
+    origins = [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+    return origins or DEFAULT_CORS_ORIGINS
+
+
 app = FastAPI(title="Trip Cost Predictor API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=_get_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
